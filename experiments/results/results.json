@@ -1,0 +1,1265 @@
+{
+ "seed": 20261217,
+ "n_traj": 1000000,
+ "sanity": {
+  "200": {
+   "true": 200,
+   "est": 191.91052215102025,
+   "rel": 0.040447389244898775
+  },
+  "2000": {
+   "true": 2000,
+   "est": 2008.7383101680152,
+   "rel": 0.004369155084007616
+  },
+  "20000": {
+   "true": 20000,
+   "est": 20240.247091909074,
+   "rel": 0.01201235459545369
+  },
+  "cms": {
+   "mean_rel": 0.0,
+   "max_rel": 0.0
+  },
+  "hll_p10_theory": 0.0325
+ },
+ "hll_curve": [
+  {
+   "n": 50,
+   "mean_rel": 0.013672640232491774,
+   "p90": 0.02523908007768128
+  },
+  {
+   "n": 100,
+   "mean_rel": 0.015153885294366527,
+   "p90": 0.028321616897753383
+  },
+  {
+   "n": 200,
+   "mean_rel": 0.026045952256956363,
+   "p90": 0.04273833806081194
+  },
+  {
+   "n": 500,
+   "mean_rel": 0.014711400263618614,
+   "p90": 0.031895280995992405
+  },
+  {
+   "n": 1000,
+   "mean_rel": 0.01740946266113505,
+   "p90": 0.034357945373792186
+  },
+  {
+   "n": 2000,
+   "mean_rel": 0.019876602915204645,
+   "p90": 0.04320979228460953
+  },
+  {
+   "n": 5000,
+   "mean_rel": 0.02768353398591951,
+   "p90": 0.044659214402259076
+  },
+  {
+   "n": 10000,
+   "mean_rel": 0.023496236615710812,
+   "p90": 0.03801503010543705
+  },
+  {
+   "n": 20000,
+   "mean_rel": 0.026407172340129046,
+   "p90": 0.04903182735229246
+  },
+  {
+   "n": 50000,
+   "mean_rel": 0.016722312131906218,
+   "p90": 0.039171006428922156
+  }
+ ],
+ "scale": [
+  {
+   "n": 10000,
+   "oracle": [
+    10,
+    3,
+    6,
+    15,
+    14,
+    9,
+    4,
+    18,
+    1,
+    11,
+    12,
+    19,
+    5,
+    2,
+    13,
+    0,
+    17,
+    8,
+    7,
+    16
+   ],
+   "count_only": {
+    "n_promoted": 20,
+    "tp": 1,
+    "precision": 0.05,
+    "recall": 0.05,
+    "f1": 0.05000000000000001,
+    "trap_rate": 0.95,
+    "n_traps": 19,
+    "n_gold_recovered": 1,
+    "down": 0.054
+   },
+   "exact": {
+    "n_promoted": 20,
+    "tp": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "trap_rate": 0.0,
+    "n_traps": 0,
+    "n_gold_recovered": 20,
+    "bytes": 103248,
+    "raw_bytes": 240000,
+    "n_keys": 1410,
+    "down": 1.0
+   },
+   "window": {
+    "5000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 189392,
+     "cap": 5000,
+     "down": 1.0
+    },
+    "20000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 365136,
+     "cap": 20000,
+     "down": 1.0
+    },
+    "80000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 365136,
+     "cap": 80000,
+     "down": 1.0
+    },
+    "320000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 365136,
+     "cap": 320000,
+     "down": 1.0
+    }
+   },
+   "sketch": {
+    "tiny": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 26104,
+     "n_slots_used": 48,
+     "cfg": {
+      "depth": 3,
+      "width": 512,
+      "n_slots": 48,
+      "hll_p": 8,
+      "hll_m": 256
+     },
+     "down": 1.0
+    },
+    "small": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 134160,
+     "n_slots_used": 96,
+     "cfg": {
+      "depth": 4,
+      "width": 1024,
+      "n_slots": 96,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "medium": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 268768,
+     "n_slots_used": 192,
+     "cfg": {
+      "depth": 4,
+      "width": 2048,
+      "n_slots": 192,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "large": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 1751288,
+     "n_slots_used": 384,
+     "cfg": {
+      "depth": 5,
+      "width": 4096,
+      "n_slots": 384,
+      "hll_p": 12,
+      "hll_m": 4096
+     },
+     "down": 1.0
+    }
+   },
+   "sketch_nodiv": {
+    "n_promoted": 20,
+    "tp": 1,
+    "precision": 0.05,
+    "recall": 0.05,
+    "f1": 0.05000000000000001,
+    "trap_rate": 0.95,
+    "n_traps": 19,
+    "n_gold_recovered": 1
+   },
+   "vector": {
+    "512": {
+     "bytes": 67584,
+     "cap": 512,
+     "filled": 512,
+     "down": 0.1675
+    },
+    "2048": {
+     "bytes": 270336,
+     "cap": 2048,
+     "filled": 2048,
+     "down": 0.245
+    },
+    "8192": {
+     "bytes": 1081344,
+     "cap": 8192,
+     "filled": 8192,
+     "down": 0.3775
+    },
+    "32768": {
+     "bytes": 4325376,
+     "cap": 32768,
+     "filled": 10000,
+     "down": 0.375
+    }
+   }
+  },
+  {
+   "n": 30000,
+   "oracle": [
+    10,
+    1,
+    3,
+    9,
+    15,
+    14,
+    12,
+    4,
+    6,
+    19,
+    11,
+    8,
+    17,
+    13,
+    16,
+    2,
+    0,
+    18,
+    7,
+    5
+   ],
+   "count_only": {
+    "n_promoted": 20,
+    "tp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "trap_rate": 1.0,
+    "n_traps": 20,
+    "n_gold_recovered": 0,
+    "down": 0.0
+   },
+   "exact": {
+    "n_promoted": 20,
+    "tp": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "trap_rate": 0.0,
+    "n_traps": 0,
+    "n_gold_recovered": 20,
+    "bytes": 258824,
+    "raw_bytes": 720000,
+    "n_keys": 1537,
+    "down": 1.0
+   },
+   "window": {
+    "5000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 190560,
+     "cap": 5000,
+     "down": 1.0
+    },
+    "20000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 709744,
+     "cap": 20000,
+     "down": 1.0
+    },
+    "80000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 1051440,
+     "cap": 80000,
+     "down": 1.0
+    },
+    "320000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 1051440,
+     "cap": 320000,
+     "down": 1.0
+    }
+   },
+   "sketch": {
+    "tiny": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 26168,
+     "n_slots_used": 48,
+     "cfg": {
+      "depth": 3,
+      "width": 512,
+      "n_slots": 48,
+      "hll_p": 8,
+      "hll_m": 256
+     },
+     "down": 1.0
+    },
+    "small": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 134880,
+     "n_slots_used": 96,
+     "cfg": {
+      "depth": 4,
+      "width": 1024,
+      "n_slots": 96,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "medium": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 271160,
+     "n_slots_used": 192,
+     "cfg": {
+      "depth": 4,
+      "width": 2048,
+      "n_slots": 192,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "large": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 1757136,
+     "n_slots_used": 384,
+     "cfg": {
+      "depth": 5,
+      "width": 4096,
+      "n_slots": 384,
+      "hll_p": 12,
+      "hll_m": 4096
+     },
+     "down": 1.0
+    }
+   },
+   "sketch_nodiv": {
+    "n_promoted": 20,
+    "tp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "trap_rate": 1.0,
+    "n_traps": 20,
+    "n_gold_recovered": 0
+   },
+   "vector": {
+    "512": {
+     "bytes": 67584,
+     "cap": 512,
+     "filled": 512,
+     "down": 0.1525
+    },
+    "2048": {
+     "bytes": 270336,
+     "cap": 2048,
+     "filled": 2048,
+     "down": 0.23
+    },
+    "8192": {
+     "bytes": 1081344,
+     "cap": 8192,
+     "filled": 8192,
+     "down": 0.3575
+    },
+    "32768": {
+     "bytes": 4325376,
+     "cap": 32768,
+     "filled": 30000,
+     "down": 0.3775
+    }
+   }
+  },
+  {
+   "n": 100000,
+   "oracle": [
+    4,
+    15,
+    1,
+    3,
+    10,
+    8,
+    9,
+    19,
+    6,
+    18,
+    2,
+    11,
+    7,
+    12,
+    0,
+    17,
+    14,
+    16,
+    5,
+    13
+   ],
+   "count_only": {
+    "n_promoted": 20,
+    "tp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "trap_rate": 1.0,
+    "n_traps": 20,
+    "n_gold_recovered": 0,
+    "down": 0.0
+   },
+   "exact": {
+    "n_promoted": 20,
+    "tp": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "trap_rate": 0.0,
+    "n_traps": 0,
+    "n_gold_recovered": 20,
+    "bytes": 758344,
+    "raw_bytes": 2400000,
+    "n_keys": 1540,
+    "down": 1.0
+   },
+   "window": {
+    "5000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 190288,
+     "cap": 5000,
+     "down": 1.0
+    },
+    "20000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 710816,
+     "cap": 20000,
+     "down": 1.0
+    },
+    "80000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 2758528,
+     "cap": 80000,
+     "down": 1.0
+    },
+    "320000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 3437504,
+     "cap": 320000,
+     "down": 1.0
+    }
+   },
+   "sketch": {
+    "tiny": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 26576,
+     "n_slots_used": 48,
+     "cfg": {
+      "depth": 3,
+      "width": 512,
+      "n_slots": 48,
+      "hll_p": 8,
+      "hll_m": 256
+     },
+     "down": 1.0
+    },
+    "small": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 137832,
+     "n_slots_used": 96,
+     "cfg": {
+      "depth": 4,
+      "width": 1024,
+      "n_slots": 96,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "medium": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 279800,
+     "n_slots_used": 192,
+     "cfg": {
+      "depth": 4,
+      "width": 2048,
+      "n_slots": 192,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "large": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 1776608,
+     "n_slots_used": 384,
+     "cfg": {
+      "depth": 5,
+      "width": 4096,
+      "n_slots": 384,
+      "hll_p": 12,
+      "hll_m": 4096
+     },
+     "down": 1.0
+    }
+   },
+   "sketch_nodiv": {
+    "n_promoted": 20,
+    "tp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "trap_rate": 1.0,
+    "n_traps": 20,
+    "n_gold_recovered": 0
+   },
+   "vector": {
+    "512": {
+     "bytes": 67584,
+     "cap": 512,
+     "filled": 512,
+     "down": 0.2225
+    },
+    "2048": {
+     "bytes": 270336,
+     "cap": 2048,
+     "filled": 2048,
+     "down": 0.265
+    },
+    "8192": {
+     "bytes": 1081344,
+     "cap": 8192,
+     "filled": 8192,
+     "down": 0.38
+    },
+    "32768": {
+     "bytes": 4325376,
+     "cap": 32768,
+     "filled": 32768,
+     "down": 0.3675
+    }
+   }
+  },
+  {
+   "n": 300000,
+   "oracle": [
+    9,
+    4,
+    12,
+    15,
+    19,
+    8,
+    13,
+    2,
+    3,
+    17,
+    18,
+    1,
+    6,
+    11,
+    7,
+    10,
+    16,
+    14,
+    0,
+    5
+   ],
+   "count_only": {
+    "n_promoted": 20,
+    "tp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "trap_rate": 1.0,
+    "n_traps": 20,
+    "n_gold_recovered": 0,
+    "down": 0.0
+   },
+   "exact": {
+    "n_promoted": 20,
+    "tp": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "trap_rate": 0.0,
+    "n_traps": 0,
+    "n_gold_recovered": 20,
+    "bytes": 1945744,
+    "raw_bytes": 7200000,
+    "n_keys": 1540,
+    "down": 1.0
+   },
+   "window": {
+    "5000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 188208,
+     "cap": 5000,
+     "down": 1.0
+    },
+    "20000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 707072,
+     "cap": 20000,
+     "down": 1.0
+    },
+    "80000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 2751536,
+     "cap": 80000,
+     "down": 1.0
+    },
+    "320000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 10167872,
+     "cap": 320000,
+     "down": 1.0
+    }
+   },
+   "sketch": {
+    "tiny": {
+     "n_promoted": 20,
+     "tp": 19,
+     "precision": 0.95,
+     "recall": 0.95,
+     "f1": 0.9500000000000001,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 19,
+     "bytes": 27376,
+     "n_slots_used": 48,
+     "cfg": {
+      "depth": 3,
+      "width": 512,
+      "n_slots": 48,
+      "hll_p": 8,
+      "hll_m": 256
+     },
+     "down": 0.944
+    },
+    "small": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 144528,
+     "n_slots_used": 96,
+     "cfg": {
+      "depth": 4,
+      "width": 1024,
+      "n_slots": 96,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "medium": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 302640,
+     "n_slots_used": 192,
+     "cfg": {
+      "depth": 4,
+      "width": 2048,
+      "n_slots": 192,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "large": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 1801704,
+     "n_slots_used": 384,
+     "cfg": {
+      "depth": 5,
+      "width": 4096,
+      "n_slots": 384,
+      "hll_p": 12,
+      "hll_m": 4096
+     },
+     "down": 1.0
+    }
+   },
+   "sketch_nodiv": {
+    "n_promoted": 20,
+    "tp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "trap_rate": 1.0,
+    "n_traps": 20,
+    "n_gold_recovered": 0
+   },
+   "vector": {
+    "512": {
+     "bytes": 67584,
+     "cap": 512,
+     "filled": 512,
+     "down": 0.18166666666666667
+    },
+    "2048": {
+     "bytes": 270336,
+     "cap": 2048,
+     "filled": 2048,
+     "down": 0.21166666666666667
+    },
+    "8192": {
+     "bytes": 1081344,
+     "cap": 8192,
+     "filled": 8192,
+     "down": 0.33166666666666667
+    },
+    "32768": {
+     "bytes": 4325376,
+     "cap": 32768,
+     "filled": 32768,
+     "down": 0.38666666666666666
+    }
+   }
+  },
+  {
+   "n": 1000000,
+   "oracle": [
+    4,
+    13,
+    17,
+    19,
+    9,
+    12,
+    0,
+    6,
+    18,
+    8,
+    16,
+    5,
+    3,
+    11,
+    7,
+    2,
+    15,
+    1,
+    10,
+    14
+   ],
+   "count_only": {
+    "n_promoted": 20,
+    "tp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "trap_rate": 1.0,
+    "n_traps": 20,
+    "n_gold_recovered": 0,
+    "down": 0.0
+   },
+   "exact": {
+    "n_promoted": 20,
+    "tp": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "trap_rate": 0.0,
+    "n_traps": 0,
+    "n_gold_recovered": 20,
+    "bytes": 5069624,
+    "raw_bytes": 24000000,
+    "n_keys": 1540,
+    "down": 1.0
+   },
+   "window": {
+    "5000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 189952,
+     "cap": 5000,
+     "down": 1.0
+    },
+    "20000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 708144,
+     "cap": 20000,
+     "down": 1.0
+    },
+    "80000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 2754480,
+     "cap": 80000,
+     "down": 1.0
+    },
+    "320000": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 10829584,
+     "cap": 320000,
+     "down": 1.0
+    }
+   },
+   "sketch": {
+    "tiny": {
+     "n_promoted": 20,
+     "tp": 19,
+     "precision": 0.95,
+     "recall": 0.95,
+     "f1": 0.9500000000000001,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 19,
+     "bytes": 27744,
+     "n_slots_used": 48,
+     "cfg": {
+      "depth": 3,
+      "width": 512,
+      "n_slots": 48,
+      "hll_p": 8,
+      "hll_m": 256
+     },
+     "down": 0.9533333333333334
+    },
+    "small": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 149344,
+     "n_slots_used": 96,
+     "cfg": {
+      "depth": 4,
+      "width": 1024,
+      "n_slots": 96,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "medium": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 318336,
+     "n_slots_used": 192,
+     "cfg": {
+      "depth": 4,
+      "width": 2048,
+      "n_slots": 192,
+      "hll_p": 10,
+      "hll_m": 1024
+     },
+     "down": 1.0
+    },
+    "large": {
+     "n_promoted": 20,
+     "tp": 20,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "trap_rate": 0.0,
+     "n_traps": 0,
+     "n_gold_recovered": 20,
+     "bytes": 1830328,
+     "n_slots_used": 384,
+     "cfg": {
+      "depth": 5,
+      "width": 4096,
+      "n_slots": 384,
+      "hll_p": 12,
+      "hll_m": 4096
+     },
+     "down": 1.0
+    }
+   },
+   "sketch_nodiv": {
+    "n_promoted": 20,
+    "tp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "trap_rate": 1.0,
+    "n_traps": 20,
+    "n_gold_recovered": 0
+   },
+   "vector": {
+    "512": {
+     "bytes": 67584,
+     "cap": 512,
+     "filled": 512,
+     "down": 0.175
+    },
+    "2048": {
+     "bytes": 270336,
+     "cap": 2048,
+     "filled": 2048,
+     "down": 0.22666666666666666
+    },
+    "8192": {
+     "bytes": 1081344,
+     "cap": 8192,
+     "filled": 8192,
+     "down": 0.33
+    },
+    "32768": {
+     "bytes": 4325376,
+     "cap": 32768,
+     "filled": 32768,
+     "down": 0.3883333333333333
+    }
+   }
+  }
+ ],
+ "macros": {
+  "NTraj": "1{,}000{,}000",
+  "NGold": "20",
+  "NTraps": "20",
+  "NNoise": "1{,}500",
+  "NTasks": "48",
+  "NContexts": "20{,}000",
+  "KPromote": "20",
+  "MinContexts": "50",
+  "HllP": "10",
+  "HllM": "1024",
+  "HllTheoryPct": "3.2",
+  "HllEmpTwentyK": "1.2",
+  "CmsMeanRelPct": "0.00",
+  "GoldHits": "279{,}992",
+  "TrapHits": "359{,}862",
+  "ExactBytesMB": "5.07",
+  "ExactKeys": "1{,}540",
+  "ExactFOne": "1.00",
+  "ExactDown": "100.0",
+  "ExactTrap": "0",
+  "CountOnlyFOne": "0.00",
+  "CountOnlyTrap": "100",
+  "CountOnlyDown": "0.0",
+  "MedBytesKB": "318.3",
+  "MedBytesMB": "0.32",
+  "MedFOne": "1.00",
+  "MedPrec": "100",
+  "MedRec": "100",
+  "MedTrap": "0",
+  "MedDown": "100.0",
+  "MedTP": "20",
+  "MedSlots": "192",
+  "MemRatio": "16",
+  "NodivTrap": "100",
+  "NodivFOne": "0.00",
+  "WinEightyFOne": "1.00",
+  "WinEightyDown": "100.0",
+  "WinEightyBytesMB": "2.75",
+  "WinEightyTrap": "0",
+  "WinFiveFOne": "1.00",
+  "WinFiveDown": "100.0",
+  "WinFiveBytesKB": "190.0",
+  "WinTwentyFOne": "1.00",
+  "WinThreeTwentyFOne": "1.00",
+  "WinThreeTwentyBytesMB": "10.83",
+  "VecEightDown": "33.0",
+  "VecEightBytesMB": "1.08",
+  "VecFiveTwelveDown": "17.5",
+  "VecFiveTwelveBytesKB": "67.6",
+  "VecThirtyTwoDown": "38.8",
+  "VecThirtyTwoBytesMB": "4.33",
+  "TinyFOne": "0.95",
+  "TinyDown": "95.3",
+  "TinyBytesKB": "27.7",
+  "TinyTrap": "0",
+  "LargeFOne": "1.00",
+  "LargeDown": "100.0",
+  "LargeBytesKB": "1830.3",
+  "SmallFOne": "1.00",
+  "SmallDown": "100.0",
+  "SmallBytesKB": "149.3",
+  "VecK": "16",
+  "VecDim": "32",
+  "EarlyExactFOne": "1.00",
+  "EarlyMedFOne": "1.00",
+  "MidExactFOne": "1.00",
+  "MidMedFOne": "1.00",
+  "MidExactBytesMB": "0.76",
+  "MidMedBytesKB": "279.8",
+  "GoldMass": "28",
+  "TrapMass": "36",
+  "RawBytesMB": "24.0",
+  "RawMemRatio": "75"
+ }
+}

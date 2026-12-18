@@ -1,0 +1,274 @@
+\PassOptionsToPackage{expansion=false,protrusion=false,tracking=false,kerning=false,spacing=false}{microtype}
+\documentclass[sigconf,screen,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{placeins}
+\let\Bbbk\relax
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\setlist{nosep}
+\setlist[itemize]{leftmargin=1.2em}
+\setlist[enumerate]{leftmargin=1.6em,labelsep=0.4em,itemindent=0pt}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\sloppy
+\setlength{\emergencystretch}{3.5em}
+\tolerance=2500
+\hbadness=10000
+\newcommand{\secref}[1]{Sec.~\ref{#1}}
+
+\AtBeginDocument{\microtypesetup{activate=false}}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}%
+}
+
+\definecolor{skbg}{RGB}{255,243,224}
+\definecolor{logbg}{RGB}{232,244,253}
+\definecolor{trapbg}{RGB}{255,235,230}
+
+\title{Sketch Then Skill:\\
+Fixed-Memory Promotion of Persistent Skills from Agent Trajectories}
+
+\author{Parag Paul}
+\email{parag@rigai.co}
+\affiliation{%
+  \institution{RigAi / Agentic Memory Foundation}
+  \city{Seattle}
+  \country{USA}
+}
+
+\author{Saurabh Sarkar}
+\email{sarkar@chicory.ai}
+\affiliation{%
+  \institution{Chicory AI / Agentic Memory Foundation}
+  \city{Seattle}
+  \country{USA}
+}
+
+\renewcommand{\shortauthors}{Paul and Sarkar}
+
+\acmConference[Working Paper]{Agentic Memory Foundation}{December 2026}{Seattle, USA}
+\acmYear{2026}
+\setcopyright{none}
+\acmISBN{}
+\acmDOI{}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10002951.10002952.10003190.10003192</concept_id>
+<concept_desc>Information systems~Data streams</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178.10010179</concept_id>
+<concept_desc>Computing methodologies~Intelligent agents</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10003752.10003809.10010172</concept_id>
+<concept_desc>Theory of computation~Sketching and sampling</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Information systems~Data streams}
+\ccsdesc[500]{Computing methodologies~Intelligent agents}
+\ccsdesc[300]{Theory of computation~Sketching and sampling}
+
+\keywords{agent memory, skill libraries, HyperLogLog, count-min sketch, streaming algorithms, retrieval-augmented generation}
+
+\input{generated/stats.tex}
+
+\begin{abstract}
+An agent that runs for a long time produces more trajectories than anyone should store. The usual answers are to keep everything, or to embed recent episodes and retrieve the nearest ones. Neither is a decision about which experiences should become \emph{persistent skills}: reusable motifs that fired in many situations, not just often. We treat that decision as a streaming problem. A count-min sketch estimates how often a candidate motif occurs; a HyperLogLog sketch estimates in how many distinct contexts it occurred. A motif is promoted into a bounded skill library only when both estimates clear a gate---frequency \emph{and} diversity. On a planted stream of $\NTraj$ trajectories ($\NGold$ transferable skills, $\NTraps$ frequent-but-narrow traps, $\NNoise$ noise motifs), a count-only rule promotes every trap and no gold skill (F1 $\CountOnlyFOne$, trap rate $\CountOnlyTrap\%$). The same counts with a HyperLogLog gate recover the store-everything oracle (F1 $\MedFOne$, trap rate $\MedTrap\%$) in $\MedBytesKB$\,KB, $\RawMemRatio\times$ less than the raw log and $\MemRatio\times$ less than an exact motif index. A FIFO of hashed embeddings, the vector-retrieval analogue, never emits a library and hits the gold motif on $\VecEightDown\%$ of held-out gold queries at $\VecEightBytesMB$\,MB. A sliding window that stores exact context-id sets also recovers the oracle when the window is large enough to see $\MinContexts$ contexts per skill; its memory then grows with the window, while the sketch stays flat. The sketches are classical. The claim is that they are the right summaries for the promotion decision, and that storing everything or retrieving similar episodes answers a different question.
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Language agents already write things down. Reflexion stores verbal self-critiques~\cite{shinn2023reflexion}. Voyager writes executable skills into a library and retrieves them by embedding~\cite{wang2023voyager}. MemGPT pages a context window against archival store~\cite{packer2023memgpt}. Agent Workflow Memory induces reusable routines from web trajectories~\cite{wang2025awm}. Generative agents keep a growing natural-language memory stream~\cite{park2023generative}. Production memory layers (MemoryBank, Mem0, A-MEM) add forgetting policies and graphs on top of the same idea: keep episodes, embed them, retrieve~\cite{zhong2023memorybank,chhikara2025mem0,xu2025amem,sumers2024cala}. Retrieval-augmented generation is the default architecture for the keep-and-lookup half of that stack~\cite{lewis2020rag,karpukhin2020dpr,johnson2019faiss}.
+
+None of those systems is cheap at a million trajectories, and none of them is forced to say \emph{which} of those trajectories should become a skill rather than an episode. Frequency is the obvious filter and the wrong one. A motif that fires eighteen thousand times in two contexts is a habit of a situation, not a skill. A motif that fires fourteen thousand times across twenty thousand contexts is a candidate for a persistent library. Distinguishing those two is a cardinality problem, not a nearest-neighbor problem.
+
+Streaming algorithms already solved both halves, independently of agents. Count-min sketches estimate item frequencies in sublinear space~\cite{cormode2005countmin}. HyperLogLog estimates the number of distinct values of a stream~\cite{flajolet2007hyperloglog,flajolet1985probabilistic,heule2013hyperloglog}. Space-Saving and Misra--Gries track heavy hitters~\cite{metwally2005spacesaving,misra1982finding}. We put the two sketches on the same motif stream and promote only the heavy hitters whose context cardinality clears a gate. The library is a few dozen records. The sketches that decided it occupy hundreds of kilobytes no matter how long the agent runs.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A promotion rule for persistent skills: a candidate motif becomes a skill when a count-min estimate of its frequency and a HyperLogLog estimate of its context cardinality both pass a threshold (\secref{sec:method}).
+\item A planted-stream comparison against store-everything (exact counts and exact context sets), against a recency window of the same statistics, and against a FIFO of hashed embeddings used as vector-retrieval memory (\secref{sec:setup}--\secref{sec:results}).
+\item A negative result that is the point of the paper: frequency without diversity promotes every trap; vector retrieval never forms a library and, on this task, does not recover the gold motif by $k$NN vote (\secref{sec:results}).
+\end{enumerate}
+
+Every number in the text is a macro written by \texttt{experiments/run\_experiments.py}. The world is synthetic. We say what that does and does not show in \secref{sec:limits}.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Agent memory.}
+ReAct interleaves thought and action in context~\cite{yao2023react}. Reflexion, ExpeL, and related work treat language as the weight update~\cite{shinn2023reflexion,zhao2024expel}. Voyager's skill library is the closest object to ours: a persistent, retrievable set of procedures grown from success~\cite{wang2023voyager}. AWM induces workflows from trajectories and injects them into later prompts~\cite{wang2025awm}. We do not generate the skill text. We decide, under a memory budget, \emph{which} motifs deserve a slot in that library.
+
+\paragraph{Options and skills in RL.}
+Temporal abstraction is older than language agents~\cite{sutton1999options,andreas2017modular,eysenbach2019diversity}. Those methods learn a policy. We only rank discrete motifs that the stream already contains.
+
+\paragraph{Sketches.}
+Flajolet--Martin counting, AMS frequency moments, and the later HyperLogLog analysis are the cardinality side~\cite{flajolet1985probabilistic,alon1999frequency,flajolet2007hyperloglog,kane2010optimal}. Count-min is the frequency side~\cite{cormode2005countmin}. Feature hashing and SimHash are the retrieval side~\cite{weinberger2009hashing,charikar2002simhash,broder1997resemblance,indyk1998lsh}. We use the first two as a \emph{gate}, not as a retrieval index. The third is the baseline that current agent memories actually ship.
+
+\section{Method}
+\label{sec:method}
+
+A trajectory is a triple $(m, c, t)$: a motif identifier $m$ (an action $n$-gram, a tool sequence, a workflow hash), a context identifier $c$ (page, room, repository, user, \ldots), and a task identifier $t$ used only at query time to route a promoted skill. The stream is $((m_i, c_i, t_i))_{i=1}^{n}$. A \emph{skill library} of size $K$ is a set $L\subset \mathcal{M}$ of motifs. The store-everything oracle is
+\[
+L^{\star}
+=
+\operatorname{TopK}_{m}\bigl\{\,
+\operatorname{count}(m)
+\;\big|\;
+|\{c: m\text{ occurred in }c\}|
+\ge \tau_{\mathrm{div}}
+\,\bigr\}.
+\]
+Count-only promotion drops the cardinality constraint and takes the $K$ heaviest motifs. That is the rule that treats a trap as a skill.
+
+\paragraph{Sketch stack.}
+We maintain one count-min table of depth $d$ and width $w$ over motif ids, and at most $S$ \emph{slots}. A slot holds a motif key, a HyperLogLog of the contexts it was seen in ($p$ registers, $m=2^{p}$), and a tiny histogram of task ids. A new motif is admitted to a slot when its count-min estimate exceeds the lightest occupant; eviction therefore tracks approximate heavy hitters~\cite{metwally2005spacesaving}. Promotion at time $n$ is
+\[
+\widehat L
+=
+\operatorname{TopK}_{m\in\mathrm{slots}}\bigl\{\,
+\widehat{\mathrm{count}}(m)
+\;\big|\;
+\widehat{\mathrm{card}}(m)
+\ge \tau_{\mathrm{div}}
+\,\bigr\}.
+\]
+$\widehat{\mathrm{count}}$ is a count-min point query. $\widehat{\mathrm{card}}$ is the HyperLogLog harmonic-mean estimator with the 2007 $\alpha_m$ correction~\cite{flajolet2007hyperloglog}. Standard error is $1.04/\sqrt{m}$; at $p=\HllP$, $m=\HllM$, that is $\HllTheoryPct\%$.
+
+Memory is $O(dw + S\cdot 2^{p})$ machine words and does not grow with $n$. Figure~\ref{fig:pipeline} is the data path.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt},
+  arr/.style={-{Latex}, thick}
+]
+\node[box, fill=logbg] (stream) {stream $(m,c,t)$};
+\node[box, fill=skbg, right=0.45cm of stream] (cms) {count-min\\frequency of $m$};
+\node[box, fill=skbg, right=0.45cm of cms] (hll) {HLL slots\\distinct $c$ of $m$};
+\node[box, fill=skbg, below=0.55cm of hll] (gate) {promote if\\$\widehat{\mathrm{count}}\wedge\widehat{\mathrm{card}}$};
+\node[box, fill=logbg, left=0.45cm of gate] (lib) {skill library $L$\\size $K$};
+\draw[arr] (stream) -- (cms);
+\draw[arr] (cms) -- (hll);
+\draw[arr] (hll) -- (gate);
+\draw[arr] (gate) -- (lib);
+\end{tikzpicture}
+\caption{Sketch stack. Count-min sees every motif. HyperLogLog sees only the current heavy hitters. The library is the gated top-$K$, not the sketch itself.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Baselines.}
+\emph{Store-all} keeps exact counts and exact context-id sets for every motif, plus a raw log of $24$ bytes per trajectory. \emph{Window} keeps the same exact statistics on a FIFO of the last $M$ observations. \emph{Vector} keeps a FIFO of $\mathrm{cap}$ embeddings: a $\VecDim$-dimensional hashed encoding of $(t, \lfloor c/25\rfloor)$ with the motif as payload, and answers a query by $k{=}\VecK$ cosine neighbours with majority vote~\cite{weinberger2009hashing}. Vector memory has no promotion step. That is the comparison the deployment default deserves.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+The stream has $\NTraj$ trajectories, $\NTasks$ tasks, and $\NContexts$ contexts. Motifs split into three planted classes. $\NGold$ \emph{gold} skills share $\GoldMass\%$ of the stream, each live on three tasks, and appear in uniformly random contexts---they \emph{are} $L^{\star}$. $\NTraps$ \emph{traps} share $\TrapMass\%$ of the stream, so they are \emph{more} frequent than gold, but each trap is confined to two contexts. $\NNoise$ noise motifs share the rest, uniformly. Promotion uses $K{=}\KPromote$ and $\tau_{\mathrm{div}}{=}\MinContexts$. Seed $\mathtt{20261217}$. Four sketch sizes (\texttt{tiny} through \texttt{large}), four window caps, and four vector caps run on the same prefix checkpoints $\{10^{4}, 3{\cdot}10^{4}, 10^{5}, 3{\cdot}10^{5}, 10^{6}\}$.
+
+Downstream hit rate is measured on gold-skill trajectories held out of the ranking rule: for a library, success is ``the gold motif is attached to this task in $L$''; for vector memory, success is ``the $k$NN vote returns that motif.'' The two numbers are not the same API. We report both because one is how a skill library is used and the other is how retrieval memory is used.
+
+\section{Results}
+\label{sec:results}
+
+\paragraph{Frequency without diversity is the trap.}
+At $n{=}\NTraj$, traps account for $\TrapHits$ events and gold for $\GoldHits$. Count-only promotion, given exact counts, returns all $\NTraps$ traps and no gold skill: F1 $\CountOnlyFOne$, trap rate $\CountOnlyTrap\%$, downstream hit rate $\CountOnlyDown\%$ (Table~\ref{tab:library}, Figure~\ref{fig:traps}). The oracle that adds the cardinality gate returns $L^{\star}$ exactly (F1 $\ExactFOne$, trap rate $\ExactTrap\%$). A HyperLogLog gate on the medium sketch stack does the same (F1 $\MedFOne$, trap rate $\MedTrap\%$). Removing that gate from the same sketch restores the trap: F1 $\NodivFOne$, trap rate $\NodivTrap\%$. The diversity estimate is not a refinement. It is the decision.
+
+\begin{table}[t]
+\caption{Library recovery against the store-everything oracle at $n{=}\NTraj$. Traps is the fraction of the $\NTraps$ frequent-but-narrow motifs that enter the library. Store-all memory is the raw log.}
+\label{tab:library}
+\centering
+\small
+\input{generated/table_library.tex}
+\end{table}
+
+\paragraph{Memory is flat; the log is not.}
+The raw log is $\RawBytesMB$\,MB at $n{=}\NTraj$ ($24$ bytes per trajectory). The exact motif index is another $\ExactBytesMB$\,MB, because it stores a context-id set per motif. The medium sketch is $\MedBytesKB$\,KB: a $4{\times}2048$ count-min table of 64-bit cells and $\MedSlots$ HyperLogLog registers of $p{=}\HllP$. That is $\RawMemRatio\times$ smaller than the log and $\MemRatio\times$ smaller than the exact index. Figure~\ref{fig:memory} is log-log. Sketch memory does not move with $n$; the log is linear; the exact index grows with the union of context sets. A HyperLogLog with $p{=}\HllP$ has empirical mean relative error $\HllEmpTwentyK\%$ at cardinality $20{,}000$, against a $1.04/\sqrt{m}$ theory of $\HllTheoryPct\%$ (Figure~\ref{fig:hll}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_memory.pdf}
+\caption{Memory versus stream length. The medium sketch is constant. The raw log is linear in $n$. Window memory tracks the FIFO cap.}
+\label{fig:memory}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_hll.pdf}
+\caption{HyperLogLog relative error, $p{=}\HllP$, eight trials per cardinality. The dashed line is $1.04/\sqrt{m}$.}
+\label{fig:hll}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_traps.pdf}
+\caption{Fraction of planted traps that enter the library. Count-only (exact or sketch) promotes them all. The HyperLogLog gate, exact or sketched, promotes none.}
+\label{fig:traps}
+\end{figure}
+
+\paragraph{Windows work when the window sees the skill.}
+A FIFO that stores exact context-id sets recovers $L^{\star}$ at every cap we ran, including $M{=}5{,}000$ ($\WinFiveBytesKB$\,KB, F1 $\WinFiveFOne$). Each gold skill is about $1.4\%$ of the stream, so a $5$k window still contains more than $\MinContexts$ gold occurrences. That is a real baseline, not a straw man: if the skills of interest are frequent \emph{inside the window}, exact distinct counting on a short buffer is enough and does not need a sketch. Two caveats, both visible in Figure~\ref{fig:memory} and Table~\ref{tab:library}. First, window memory grows with $M$ (the $320$k window is $\WinThreeTwentyBytesMB$\,MB) while the sketch does not. Second, a skill that is transferable over the whole life of the agent but rare in the last $M$ steps will fail $\tau_{\mathrm{div}}$ in the window and pass it in the sketch. This stream does not plant that slow skill; we do not claim the window loses. We claim the sketch is the structure whose memory bound does not care.
+
+\paragraph{Vector retrieval is a different API, and it loses this task.}
+A FIFO of $\mathrm{cap}{=}8192$ embeddings occupies $\VecEightBytesMB$\,MB and votes the correct gold motif on $\VecEightDown\%$ of held-out gold queries (Table~\ref{tab:down}, Figure~\ref{fig:pareto}). Raising the cap to $32{,}768$ ($\VecThirtyTwoBytesMB$\,MB) reaches $\VecThirtyTwoDown\%$. The embedding sees the task and a coarse context bucket, not the motif; that is the honest retrieval analogue of ``what happened in a similar situation.'' It is a reasonable memory. It is not a skill library. It cannot refuse a trap, because it does not name one. The medium sketch, at $\MedBytesMB$\,MB, hits $\MedDown\%$ by handing the agent an explicit motif attached to the task. Tiny, at $\TinyBytesKB$\,KB, already hits $\TinyDown\%$ (F1 $\TinyFOne$).
+
+\begin{table}[t]
+\caption{Downstream hit rate on gold-skill queries at $n{=}\NTraj$. Library rows look up a promoted motif by task. Vector rows vote among $k{=}\VecK$ neighbours.}
+\label{tab:down}
+\centering
+\small
+\input{generated/table_downstream.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_pareto.pdf}
+\caption{Downstream hit rate versus memory at $n{=}10^{6}$. Store-all is plotted at raw-log size. Sketch points are the four configurations in Table~\ref{tab:down}.}
+\label{fig:pareto}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_f1.pdf}
+\caption{F1 against the oracle library as the stream grows. Medium sketch tracks the oracle. The $80$k window does too, at several times the memory.}
+\label{fig:f1}
+\end{figure}
+
+\section{What this does not show}
+\label{sec:limits}
+
+The stream is planted. Motifs arrive already tokenized; a real agent produces language, tool JSON, and screenshots, and someone still has to hash those into $m$ and $c$. We do not run a live LLM, do not measure tokens, and do not claim a gain on WebArena, ALFWorld, or SWE-bench. Count-min and HyperLogLog have known failure modes---conservative overestimates, hash collisions, a slot table that can drop a heavy key if eviction is sloppy---and the numbers here are for one seed and one Zipf-free noise model. A sliding window with exact distinct counts is a strong baseline on this particular frequency regime; we reported that instead of hiding it. The right next measurement is an agent whose trajectories are not labelled with a gold motif, with $m$ taken from action $n$-grams or induced workflows~\cite{wang2025awm}, and with promotion feeding an actual skill file the way Voyager does~\cite{wang2023voyager}.
+
+\section{Conclusion}
+\label{sec:end}
+
+Storing every trajectory answers ``what happened.'' Retrieving similar trajectories answers ``what happened in a neighbourhood of this state.'' Promoting a persistent skill answers ``which of those things should still be here in a month.'' The last question is a pair of streaming estimates---how often, and in how many contexts---and it fits in a few hundred kilobytes. On a million planted trajectories, a count-min plus HyperLogLog stack reproduces the store-everything library, rejects the frequent-but-narrow traps that a count-only rule promotes in full, and beats a vector FIFO that never names a skill. The sketches are not a new retrieval index. They are a cheap committee that decides what is allowed to become one.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
